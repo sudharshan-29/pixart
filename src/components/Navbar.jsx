@@ -5,7 +5,7 @@ const Navbar = () => {
   return (
     <header>
       <nav>
-        <img src="/logo.svg" alt="Apple Logo" />
+        <img src="/pixart-logo.png" alt="Pixart Logo" className="h-6 w-auto" />
 
         <ul>
           {navLinks.map(({ label }) => (
