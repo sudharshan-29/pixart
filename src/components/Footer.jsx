@@ -3,7 +3,7 @@ import { footerLinks } from "../constants";
 
 const Footer = () => {
   return (
-    <footer>
+    <footer id="footer">
       <div className="info">
         <p>
           More ways to shop: Find an Apple store or other retailer near you. Or

@@ -1,10 +1,10 @@
 const navLinks = [
-  { label: "Store" },
-  { label: "Mac" },
-  { label: "iPhone" },
-  { label: "Watch" },
-  { label: "Vision" },
-  { label: "AirPods" },
+  { label: "Home", href: "#hero" },
+  { label: "Metros", href: "#showcase" },
+  { label: "Banners", href: "#performance" },
+  { label: "Posters", href: "#features" },
+  { label: "Foodcarts", href: "#highlights" },
+  { label: "Contact", href: "#footer" },
 ];
 
 const noChangeParts = [
