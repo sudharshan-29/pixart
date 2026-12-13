@@ -195,8 +195,8 @@ body {
 
         img {
           @apply h-full max-w-none scale-150 lg:scale-100;
-          transform: matrix(80, 0, 0, 80, 0, 0);
-          transform-origin: 54% 50%;
+          transform: matrix(180, 0, 0, 180, 0, 0);
+          transform-origin: 43.5% 51%;
         }
 
         @media (max-width: 1024px) {
