@@ -68,7 +68,7 @@ const Performance = () => {
   );
 
   return (
-    <section id="performance" ref={sectionRef} className="mt-[800px]">
+    <section id="performance" ref={sectionRef}>
       <h2>Next-level graphics performance. Game on.</h2>
 
       <div className="wrapper">
@@ -88,7 +88,7 @@ const Performance = () => {
           with your imagination. The M4 family of chips features a GPU with a
           second-generation hardware-accelerated ray tracing engine that renders
           images faster, so{" "}
-          <span className="text-white">
+          <span className="text-neutral-900">
             gaming feels more immersive and realistic than ever.
           </span>{" "}
           And Dynamic Caching optimizes fast on-chip memory to dramatically

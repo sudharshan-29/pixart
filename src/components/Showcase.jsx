@@ -43,7 +43,7 @@ const Showcase = () => {
             <div className="space-y-5 mt-7 pe-10">
               <p>
                 Introducing{" "}
-                <span className="text-white">
+                <span className="text-neutral-900">
                   M4, the next generation of Apple Silicon
                 </span>
                 . M4 powers

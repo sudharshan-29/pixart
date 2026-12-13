@@ -44,8 +44,8 @@ const ProductViewer = () => {
               onClick={() => setScale(0.06)}
               className={clsx(
                 scale === 0.06
-                  ? "bg-white text-black"
-                  : "bg-transparent text-white"
+                  ? "bg-white text-neutral-900 shadow-sm"
+                  : "bg-transparent text-neutral-700"
               )}
             >
               <p>14"</p>
@@ -54,8 +54,8 @@ const ProductViewer = () => {
               onClick={() => setScale(0.08)}
               className={clsx(
                 scale === 0.08
-                  ? "bg-white text-black"
-                  : "bg-transparent text-white"
+                  ? "bg-white text-neutral-900 shadow-sm"
+                  : "bg-transparent text-neutral-700"
               )}
             >
               <p>16"</p>

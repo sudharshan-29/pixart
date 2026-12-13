@@ -85,7 +85,7 @@ const ModelScroll = () => {
       <Suspense
         fallback={
           <Html>
-            <h1 className="text-white text-3xl uppercase">Loading...</h1>
+            <h1 className="text-neutral-900 text-3xl uppercase">Loading...</h1>
           </Html>
         }
       >
@@ -114,7 +114,7 @@ const Features = () => {
           >
             <img src={feature.icon} alt={feature.highlight} />
             <p>
-              <span className="text-white">{feature.highlight}</span>
+              <span className="text-neutral-900">{feature.highlight}</span>
               {feature.text}
             </p>
           </div>
