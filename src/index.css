@@ -191,11 +191,12 @@ body {
       }
 
       .mask {
-        @apply absolute h-full top-0 lg:-top-20 xl:top-0;
+        @apply absolute inset-x-0 flex justify-center h-full top-0 lg:-top-20 xl:top-0;
 
         img {
-          @apply h-full scale-150 lg:scale-100;
+          @apply h-full max-w-none scale-150 lg:scale-100;
           transform: matrix(80, 0, 0, 80, 0, 0);
+          transform-origin: 54% 50%;
         }
 
         @media (max-width: 1024px) {
