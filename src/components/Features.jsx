@@ -1,124 +1,169 @@
 import { Canvas } from "@react-three/fiber";
-import { features, featureSequence } from "../constants/index.js";
-import clsx from "clsx";
-import { Suspense, useEffect, useRef } from "react";
-import { Html } from "@react-three/drei";
-import MacbookModel from "./models/Macbook.jsx";
+import { ContactShadows, Html } from "@react-three/drei";
+import { Suspense, useRef } from "react";
 import { useMediaQuery } from "react-responsive";
-import useMacbookStore from "../store/index.js";
 import { useGSAP } from "@gsap/react";
+import clsx from "clsx";
 import gsap from "gsap";
+import * as THREE from "three";
+import { features } from "../constants";
+import useStore from "../store";
+import Hoarding from "./Hoarding";
 import StudioLights from "./StudioLights";
 
-const ModelScroll = () => {
+const ModelScroll = ({ stageRef }) => {
   const groupRef = useRef(null);
   const isMobile = useMediaQuery({ query: "(max-width: 1024px)" });
-  const { setTexture } = useMacbookStore();
+  const setAd = useStore((s) => s.setAd);
 
-  // Pre-load all feature videos during component mount
-  useEffect(() => {
-    featureSequence.forEach((feature) => {
-      const v = document.createElement("video");
+  useGSAP(
+    () => {
+      const stage = stageRef.current;
+      if (!stage) return;
 
-      Object.assign(v, {
-        src: feature.videoPath,
-        muted: true,
-        playsInline: true,
-        preload: "auto",
-        crossOrigin: "anonymous",
+      const totalTurns = features.length - 1;
+      const lastAdRef = { current: -1 };
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: stage,
+          start: "top 64px",
+          end: "+=2400",
+          scrub: 0.35,
+          pin: true,
+          invalidateOnRefresh: true,
+          onUpdate: () => {
+            if (!groupRef.current) return;
+            const nextAd = Math.min(
+              totalTurns,
+              Math.max(0, Math.round(groupRef.current.rotation.y / Math.PI))
+            );
+            if (nextAd !== lastAdRef.current) {
+              lastAdRef.current = nextAd;
+              setAd(nextAd);
+            }
+          },
+        },
       });
 
-      v.load();
-    });
-  }, []);
+      tl.to(
+        groupRef.current.rotation,
+        { y: totalTurns * Math.PI, ease: "none", duration: totalTurns },
+        0
+      );
 
-  useGSAP(() => {
-    // 3D MODEL ROTATION ANIMATION
-    const modelTimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#f-canvas",
-        start: "top top",
-        end: "bottom  top",
-        scrub: 1,
-        pin: true,
-      },
-    });
+      features.forEach((_, i) => {
+        if (i === 0) {
+          tl.fromTo(
+            ".box1",
+            { opacity: 1, y: 0 },
+            { opacity: 0, y: -12, duration: 0.25, ease: "power2.in" },
+            0.4
+          );
+          return;
+        }
 
-    // SYNC THE FEATURE CONTENT
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#f-canvas",
-        start: "top center",
-        end: "bottom  top",
-        scrub: 1,
-      },
-    });
+        const center = i;
+        tl.fromTo(
+          `.box${i + 1}`,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" },
+          center - 0.35
+        );
 
-    // 3D SPIN
-    if (groupRef.current) {
-      modelTimeline.to(groupRef.current.rotation, {
-        y: Math.PI * 2,
-        ease: "power1.inOut",
+        if (i < totalTurns) {
+          tl.to(
+            `.box${i + 1}`,
+            { opacity: 0, y: -12, duration: 0.25, ease: "power2.in" },
+            center + 0.35
+          );
+        }
       });
-    }
-
-    // Content & Texture Sync
-    timeline
-      .call(() => setTexture("/videos/feature-1.mp4"))
-      .to(".box1", { opacity: 1, y: 0, delay: 1 })
-
-      .call(() => setTexture("/videos/feature-2.mp4"))
-      .to(".box2", { opacity: 1, y: 0 })
-
-      .call(() => setTexture("/videos/feature-3.mp4"))
-      .to(".box3", { opacity: 1, y: 0 })
-
-      .call(() => setTexture("/videos/feature-4.mp4"))
-      .to(".box4", { opacity: 1, y: 0 })
-
-      .call(() => setTexture("/videos/feature-5.mp4"))
-      .to(".box5", { opacity: 1, y: 0 });
-  }, []);
+    },
+    { scope: stageRef }
+  );
 
   return (
     <group ref={groupRef}>
       <Suspense
         fallback={
-          <Html>
-            <h1 className="text-neutral-900 text-3xl uppercase">Loading...</h1>
+          <Html center>
+            <h1 className="text-3xl text-neutral-900 uppercase">Loading...</h1>
           </Html>
         }
       >
-        <MacbookModel scale={isMobile ? 0.05 : 0.08} position={[0, -1, 0]} />
+        <Hoarding
+          scale={isMobile ? 0.54 : 0.82}
+          position={[0, isMobile ? -1.35 : -1.85, 0]}
+        />
       </Suspense>
     </group>
   );
 };
 
 const Features = () => {
+  const stageRef = useRef(null);
+
   return (
     <section id="features">
-      <h2>See it all in a new light.</h2>
+      <h2>Built to be seen, day and night.</h2>
 
-      <Canvas id="f-canvas" camera={{}}>
-        <StudioLights />
-        <ambientLight intensity={0.5} />
-        <ModelScroll />
-      </Canvas>
-
-      <div className="absolute inset-0">
-        {features.map((feature, index) => (
-          <div
-            key={feature.id}
-            className={clsx("box", `box${index + 1}`, feature.styles)}
+      <div ref={stageRef} className="relative h-[calc(100dvh-64px)] w-full overflow-hidden">
+        <Canvas
+          id="f-canvas"
+          dpr={[1, 2]}
+          shadows="percentage"
+          camera={{ position: [0, 0.55, 10.2], fov: 38 }}
+          gl={{
+            antialias: true,
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.0,
+          }}
+        >
+          <StudioLights />
+          <ambientLight intensity={0.65} />
+          <directionalLight
+            position={[5, 9, 6]}
+            intensity={1.35}
+            castShadow
+            shadow-mapSize-width={2048}
+            shadow-mapSize-height={2048}
+            shadow-bias={-0.0004}
+            shadow-camera-near={1}
+            shadow-camera-far={25}
+            shadow-camera-left={-6}
+            shadow-camera-right={6}
+            shadow-camera-top={6}
+            shadow-camera-bottom={-6}
+          />
+          <ModelScroll stageRef={stageRef} />
+          <mesh
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[0, -1.85, 0]}
+            receiveShadow
           >
-            <img src={feature.icon} alt={feature.highlight} />
-            <p>
-              <span className="text-neutral-900">{feature.highlight}</span>
-              {feature.text}
-            </p>
-          </div>
-        ))}
+            <planeGeometry args={[20, 20]} />
+            <shadowMaterial transparent opacity={0.14} />
+          </mesh>
+          <ContactShadows
+            position={[0, -1.845, 0]}
+            opacity={0.22}
+            scale={7}
+            blur={1.25}
+            far={2.5}
+          />
+        </Canvas>
+
+        <div className="pointer-events-none absolute inset-0 z-50">
+          {features.map((f, i) => (
+            <div key={f.id} className={clsx("box", `box${i + 1}`, f.styles)}>
+              <img src={f.icon} alt="" />
+              <p>
+                <span className="text-neutral-900">{f.highlight}</span> {f.text}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

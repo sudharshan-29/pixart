@@ -40,7 +40,7 @@ const Navbar = () => {
             </svg>
           </a>
           <a
-            href="#footer"
+            href="#contact"
             aria-label="Contact Pixart"
             className="text-neutral-700 hover:text-[#39abf6] transition-colors duration-200"
           >

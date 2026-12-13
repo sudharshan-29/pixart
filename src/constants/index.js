@@ -1,10 +1,17 @@
+const company = {
+  name: "Pixart",
+  email: "hello@yourdomain.com",
+  phone: "+91 00000 00000",
+  address: "Your office address, City",
+};
+
 const navLinks = [
   { label: "Home", href: "#hero" },
   { label: "Metros", href: "#showcase" },
   { label: "Banners", href: "#performance" },
   { label: "Posters", href: "#features" },
   { label: "Foodcarts", href: "#highlights" },
-  { label: "Contact", href: "#footer" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const noChangeParts = [
@@ -75,41 +82,11 @@ const performanceImgPositions = [
 ];
 
 const features = [
-  {
-    id: 1,
-    icon: "/feature-icon1.svg",
-    highlight: "Email AI.",
-    text: "Summarize and draft replies to emails instantly, so you stay on top of your inbox.",
-    styles: "left-5 md:left-20 top-[20%] opacity-0 translate-y-5",
-  },
-  {
-    id: 2,
-    icon: "/feature-icon2.svg",
-    highlight: "Image AI.",
-    text: "Generate or edit images with ease. Just type what you imagine, and let AI bring it to life.",
-    styles: "right-5 md:right-20 top-[30%] opacity-0 translate-y-5",
-  },
-  {
-    id: 3,
-    icon: "/feature-icon3.svg",
-    highlight: "Summarize AI.",
-    text: "Turn long articles, reports, or notes into clear, bite-sized summaries in seconds.",
-    styles: "left-5 md:left-20 top-[50%] opacity-0 translate-y-5",
-  },
-  {
-    id: 4,
-    icon: "/feature-icon4.svg",
-    highlight: "AirDrop.",
-    text: "Wirelessly share photos, large files, and more between your iPhone, your Mac, & other devices.",
-    styles: "right-5 md:right-20 top-[70%] opacity-0 translate-y-5",
-  },
-  {
-    id: 5,
-    icon: "/feature-icon5.svg",
-    highlight: "Writing Tool.",
-    text: "Write smarter and faster, whether it’s blogs, essays, or captions, AI helps polish your words.",
-    styles: "left-5 md:left-20 top-[90%] opacity-0 translate-y-5",
-  },
+  { id: 1, icon: "/feature-icon1.svg", highlight: "Prime locations.", text: "Sites on arterial roads, junctions and metro corridors where traffic and footfall are highest.", styles: "left-5 lg:left-12 xl:left-20 top-[14%] opacity-0 max-w-[240px] xl:max-w-xs" },
+  { id: 2, icon: "/feature-icon2.svg", highlight: "Premium printing.", text: "Weather-proof vinyl, colour-matched in-house, so your brand looks the same on every site.", styles: "right-5 lg:right-12 xl:right-20 top-[24%] opacity-0 max-w-[240px] xl:max-w-xs" },
+  { id: 3, icon: "/feature-icon3.svg", highlight: "Day and night.", text: "Front-lit and back-lit faces keep your message working long after sunset.", styles: "left-5 lg:left-12 xl:left-20 top-[42%] opacity-0 max-w-[240px] xl:max-w-xs" },
+  { id: 4, icon: "/feature-icon4.svg", highlight: "48-hour install.", text: "From approved artwork to a live site in two days, handled by our own crew.", styles: "right-5 lg:right-12 xl:right-20 top-[56%] opacity-0 max-w-[240px] xl:max-w-xs" },
+  { id: 5, icon: "/feature-icon5.svg", highlight: "Proof of posting.", text: "Geo-tagged photos and monthly reports, so you always see what you paid for.", styles: "left-5 lg:left-12 xl:left-20 top-[70%] opacity-0 max-w-[240px] xl:max-w-xs" },
 ];
 
 const featureSequence = [
@@ -129,6 +106,7 @@ const footerLinks = [
 ];
 
 export {
+  company,
   features,
   featureSequence,
   footerLinks,

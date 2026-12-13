@@ -3,7 +3,7 @@
     <mask id="pixart-cutout">
       <rect width="1920" height="1080" fill="white" />
       <text
-        x="960"
+        x="930"
         y="545"
         text-anchor="middle"
         dominant-baseline="middle"
