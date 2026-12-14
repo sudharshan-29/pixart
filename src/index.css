@@ -17,6 +17,7 @@ html {
   width: 100vw;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -37,6 +38,13 @@ body {
 }
 @utility col-center {
   @apply flex flex-col items-center justify-center;
+}
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 @utility h3-semibold {
   @apply font-semibold text-xl text-dark-100;
@@ -71,13 +79,13 @@ body {
     @apply relative;
 
     .media {
-      @apply relative lg:overflow-hidden;
+      @apply relative overflow-hidden;
 
       .mask {
         @apply absolute inset-x-0 flex justify-center h-full top-0;
 
         img {
-          @apply h-full max-w-none scale-150 lg:scale-100 invert;
+          @apply w-full h-full object-contain lg:w-auto lg:max-w-none lg:object-none scale-100 invert;
           transform: matrix(180, 0, 0, 180, 0, 0);
           /* a point inside the stem of the "a" so the zoom starts fully inside a letter */
           transform-origin: 60.7% 46.8%;
@@ -95,7 +103,7 @@ body {
       @apply relative z-10 my-5 lg:-mt-40 bg-white font-semibold text-xl text-dark-100 lg:opacity-0;
 
       .wrapper {
-        @apply container mx-auto px-5 pb-20 2xl:px-0 flex flex-col lg:flex-row justify-center gap-20;
+        @apply container mx-auto px-5 pb-4 lg:pb-20 2xl:px-0 flex flex-col lg:flex-row justify-center gap-10 lg:gap-20;
       }
       h2 {
         @apply font-semibold text-3xl lg:text-7xl text-neutral-900 tracking-tight;
@@ -108,16 +116,16 @@ body {
 
   /* ---------- 3D hoarding ---------- */
   #features {
-    @apply pt-40 relative;
+    @apply pt-10 lg:pt-40 relative;
 
     h2 {
-      @apply text-neutral-900 font-semibold text-3xl lg:text-7xl text-center max-w-3xl mx-auto tracking-tight;
+      @apply text-neutral-900 font-semibold text-3xl lg:text-7xl text-center max-w-3xl mx-auto px-5 tracking-tight;
     }
     #f-canvas {
-      @apply !w-full !h-dvh relative z-40;
+      @apply !w-full !h-[36vh] sm:!h-[42vh] lg:!h-dvh relative z-40;
     }
     .box {
-      @apply max-w-xs absolute;
+      @apply lg:max-w-xs lg:absolute max-lg:!static max-lg:!opacity-100 max-lg:!transform-none;
 
       img {
         @apply mb-3 size-10;
@@ -130,27 +138,27 @@ body {
 
   /* ---------- Portfolio collage ---------- */
   #performance {
-    @apply w-dvw h-full overflow-hidden pt-20 flex flex-col items-center relative;
+    @apply w-dvw h-full overflow-hidden pt-14 lg:pt-20 flex flex-col items-center relative;
 
     h2 {
       @apply font-semibold text-3xl lg:text-6xl text-neutral-900 max-w-2xl text-center tracking-tight;
     }
     .wrapper {
-      @apply w-7xl 2xl:w-[100rem] h-[50vh] lg:h-screen relative;
+      @apply w-full h-auto flex overflow-x-auto snap-x snap-mandatory gap-4 px-5 py-8 no-scrollbar lg:block lg:w-7xl 2xl:w-[100rem] lg:h-screen lg:relative lg:overflow-visible lg:px-0 lg:py-0;
 
       img {
-        @apply max-w-40 lg:max-w-[27rem] 2xl:max-w-[35rem] object-cover object-center rounded-2xl shadow-2xl shadow-neutral-900/20;
+        @apply w-[78vw] sm:w-[55vw] shrink-0 snap-center aspect-[16/10] lg:aspect-auto lg:w-auto lg:max-w-[27rem] 2xl:max-w-[35rem] object-cover object-center rounded-2xl shadow-xl lg:shadow-2xl shadow-neutral-900/20 max-lg:!static max-lg:!transform-none;
       }
-      .p1 { @apply absolute bottom-1/2 left-[23%] z-[1] max-sm:left-[33%]; }
-      .p2 { @apply absolute bottom-[40%] right-[17%] z-[3] max-sm:right-[37%]; }
-      .p3 { @apply absolute bottom-1/4 right-[15%] z-[2] max-sm:right-[35%]; }
-      .p4 { @apply absolute bottom-[15%] right-[10%] z-[1] max-sm:right-[30%]; }
-      .p5 { @apply absolute bottom-[20%] left-1/2 -translate-x-1/2 scale-150; }
-      .p6 { @apply absolute bottom-1/4 left-1/4 z-[2] max-sm:left-[35%]; }
-      .p7 { @apply absolute bottom-[5%] left-[15%] z-[3] max-sm:left-[35%]; }
+      .p1 { @apply lg:absolute lg:bottom-1/2 lg:left-[23%] lg:z-[1]; }
+      .p2 { @apply lg:absolute lg:bottom-[40%] lg:right-[17%] lg:z-[3]; }
+      .p3 { @apply lg:absolute lg:bottom-1/4 lg:right-[15%] lg:z-[2]; }
+      .p4 { @apply lg:absolute lg:bottom-[15%] lg:right-[10%] lg:z-[1]; }
+      .p5 { @apply lg:absolute lg:bottom-[20%] lg:left-1/2 lg:-translate-x-1/2 lg:scale-150; }
+      .p6 { @apply lg:absolute lg:bottom-1/4 lg:left-1/4 lg:z-[2]; }
+      .p7 { @apply lg:absolute lg:bottom-[5%] lg:left-[15%] lg:z-[3]; }
     }
     .content {
-      @apply mx-auto max-w-xl mt-24;
+      @apply mx-auto max-w-xl mt-12 lg:mt-24;
 
       p {
         @apply lg:h3-semibold base-semibold text-center px-5;
@@ -160,7 +168,7 @@ body {
 
   /* ---------- Why Pixart (bento) ---------- */
   #highlights {
-    @apply container mx-auto py-24 lg:py-40 max-lg:px-5;
+    @apply container mx-auto py-16 lg:py-40 max-lg:px-5;
 
     h2 {
       @apply text-neutral-900 font-semibold text-3xl lg:text-7xl text-center max-w-3xl mx-auto tracking-tight;
@@ -169,20 +177,20 @@ body {
       @apply text-neutral-700 font-semibold text-xl lg:text-3xl text-center mt-10;
     }
     .masonry {
-      @apply grid grid-cols-1 lg:grid-cols-2 gap-5 mt-20 text-neutral-900;
+      @apply grid grid-cols-1 lg:grid-cols-2 gap-5 mt-12 lg:mt-20 text-neutral-900;
 
       .left-column,
       .right-column {
         @apply flex flex-col gap-5;
       }
       .card {
-        @apply rounded-3xl p-10 flex flex-col justify-between min-h-64;
+        @apply rounded-3xl p-6 sm:p-10 flex flex-col justify-between min-h-52 sm:min-h-64;
 
         p {
-          @apply font-semibold text-2xl lg:text-3xl max-w-sm;
+          @apply font-semibold text-xl sm:text-2xl lg:text-3xl max-w-sm;
         }
         .stat {
-          @apply font-semibold text-6xl lg:text-8xl tracking-tight;
+          @apply font-semibold text-5xl sm:text-6xl lg:text-8xl tracking-tight;
         }
       }
       .night {

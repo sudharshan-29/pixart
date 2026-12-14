@@ -2,7 +2,7 @@ import { useState } from "react";
 import { company } from "../constants";
 
 const field =
-  "w-full rounded-xl bg-white px-4 py-3 text-neutral-900 outline-none ring-1 ring-neutral-200 transition focus:ring-2 focus:ring-brand";
+  "w-full min-h-[44px] rounded-xl bg-white px-4 py-3 text-base text-neutral-900 outline-none ring-1 ring-neutral-200 transition focus:ring-2 focus:ring-brand";
 
 const Contact = () => {
   const [sent, setSent] = useState(false);
@@ -16,8 +16,8 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="bg-[#f5f5f7] py-24">
-      <div className="container mx-auto grid gap-14 px-5 lg:grid-cols-2 2xl:px-0">
+    <section id="contact" className="bg-[#f5f5f7] py-16 lg:py-24">
+      <div className="container mx-auto grid gap-10 px-5 lg:grid-cols-2 lg:gap-14 2xl:px-0">
         <div>
           <h2 className="text-4xl font-semibold text-neutral-900 lg:text-7xl">Let’s put your brand on the skyline.</h2>
           <p className="mt-6 max-w-md text-lg text-dark-100 lg:text-xl">
@@ -39,7 +39,7 @@ const Contact = () => {
             </button>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="grid gap-4 rounded-3xl bg-white p-8 sm:grid-cols-2 lg:p-10">
+          <form onSubmit={onSubmit} className="grid gap-4 rounded-3xl bg-white p-6 sm:grid-cols-2 sm:p-8 lg:p-10">
             <input name="name" required placeholder="Your name" className={field} />
             <input name="phone" required type="tel" placeholder="Phone" className={field} />
             <input name="email" type="email" placeholder="Email (optional)" className={`${field} sm:col-span-2`} />

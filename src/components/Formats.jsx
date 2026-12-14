@@ -44,7 +44,7 @@ const icons = {
 };
 
 const Formats = () => (
-  <section id="formats" className="container mx-auto px-5 pt-40 2xl:px-0">
+  <section id="formats" className="container mx-auto px-5 pt-20 lg:pt-40 2xl:px-0">
     <h2 className="mx-auto max-w-3xl text-center text-3xl font-semibold text-neutral-900 lg:text-7xl">
       One city. Every format.
     </h2>
@@ -52,12 +52,12 @@ const Formats = () => (
       Mix and match to build a campaign that reaches people everywhere they go.
     </p>
 
-    <div className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-3">
+    <div className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:mt-16">
       {formats.map((f) => (
         <article
           key={f.id}
-          className={`flex flex-col justify-between rounded-3xl p-8 transition-transform duration-300 hover:-translate-y-1 lg:p-10 ${
-            f.wide ? "min-h-80 bg-gradient-to-br from-[#0b1a3a] to-[#17356b] text-white md:col-span-2" : "min-h-72 bg-[#f5f5f7] text-neutral-900"
+          className={`flex w-[82vw] shrink-0 snap-center flex-col justify-between rounded-3xl p-7 transition-transform duration-300 hover:-translate-y-1 sm:w-[60vw] md:w-auto md:p-8 lg:p-10 ${
+            f.wide ? "min-h-72 bg-gradient-to-br from-[#0b1a3a] to-[#17356b] text-white sm:min-h-80 md:col-span-2" : "min-h-72 bg-[#f5f5f7] text-neutral-900"
           }`}
         >
           <svg viewBox="0 0 96 96" className={`size-16 ${f.wide ? "text-brand" : "text-primary"}`} {...stroke} aria-hidden="true">

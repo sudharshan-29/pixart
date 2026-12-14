@@ -38,7 +38,7 @@ const Showcase = () => {
           <div className="lg:max-w-md">
             <h2>Prime sites. Prime time.</h2>
 
-            <div className="mt-7 space-y-5 pe-10">
+            <div className="mt-5 space-y-4 lg:mt-7 lg:space-y-5 lg:pe-10">
               <p>
                 Pixart puts your brand{" "}
                 <span className="text-neutral-900">where the city already looks</span>: arterial roads, busy junctions,
@@ -55,7 +55,7 @@ const Showcase = () => {
             </div>
           </div>
 
-          <div className="max-w-3xs space-y-14">
+          <div className="grid grid-cols-2 gap-6 lg:block lg:max-w-3xs lg:space-y-14">
             <div className="space-y-2">
               <p>Over</p>
               <h3>2M+ views</h3>

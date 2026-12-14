@@ -18,22 +18,24 @@ const ModelScroll = () => {
   useGSAP(() => {
     // spin the hoarding while the section is pinned
     gsap
-      .timeline({ scrollTrigger: { trigger: "#f-canvas", start: "top top", end: "bottom top", scrub: 1, pin: true } })
+      .timeline({ scrollTrigger: { trigger: "#f-canvas", start: "top top", end: "bottom top", scrub: 1, pin: !isMobile } })
       .to(groupRef.current.rotation, { y: Math.PI * 2, ease: "power1.inOut" });
 
-    // reveal each feature and swap the ad on the hoarding face
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: "#f-canvas", start: "top center", end: "bottom top", scrub: 1 },
-    });
-    features.forEach((_, i) => {
-      tl.call(() => setAd(i)).fromTo(`.box${i + 1}`, { opacity: 0, y: 20 }, { opacity: 1, y: 0, delay: i === 0 ? 1 : 0 });
-    });
-  }, []);
+    if (!isMobile) {
+      // reveal each feature and swap the ad on the hoarding face
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: "#f-canvas", start: "top center", end: "bottom top", scrub: 1 },
+      });
+      features.forEach((_, i) => {
+        tl.call(() => setAd(i)).fromTo(`.box${i + 1}`, { opacity: 0, y: 20 }, { opacity: 1, y: 0, delay: i === 0 ? 1 : 0 });
+      });
+    }
+  }, [isMobile]);
 
   return (
     <group ref={groupRef}>
       <Suspense fallback={<Html><h1 className="text-3xl text-neutral-900 uppercase">Loading...</h1></Html>}>
-        <Hoarding scale={isMobile ? 0.62 : 1} position={[0, isMobile ? -1.2 : -1.7, 0]} />
+        <Hoarding scale={isMobile ? 0.88 : 1} position={[0, isMobile ? -1.0 : -1.7, 0]} />
       </Suspense>
     </group>
   );
@@ -43,14 +45,14 @@ const Features = () => (
   <section id="features">
     <h2>Built to be seen, day and night.</h2>
 
-    <Canvas id="f-canvas" camera={{ position: [0, 0.4, 9.5], fov: 40 }}>
+    <Canvas id="f-canvas" className="touch-pan-y" camera={{ position: [0, 0.4, 9.5], fov: 40 }}>
       <StudioLights />
       <ambientLight intensity={0.6} />
       <ModelScroll />
       <ContactShadows position={[0, -1.7, 0]} opacity={0.35} scale={12} blur={2.6} far={4} />
     </Canvas>
 
-    <div className="absolute inset-0">
+    <div className="relative z-40 mt-6 grid grid-cols-1 gap-6 px-5 sm:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-0 lg:mt-0 lg:block lg:px-0">
       {features.map((f, i) => (
         <div key={f.id} className={clsx("box", `box${i + 1}`, f.styles)}>
           <img src={f.icon} alt="" />
