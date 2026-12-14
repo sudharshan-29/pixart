@@ -85,7 +85,7 @@ body {
         @apply absolute inset-x-0 flex justify-center h-full top-0;
 
         img {
-          @apply w-full h-full object-contain lg:w-auto lg:max-w-none lg:object-none scale-100 invert;
+          @apply w-full h-full object-contain lg:w-auto lg:max-w-none lg:object-fill scale-100 invert;
           transform: matrix(180, 0, 0, 180, 0, 0);
           /* a point inside the stem of the "a" so the zoom starts fully inside a letter */
           transform-origin: 60.7% 46.8%;
