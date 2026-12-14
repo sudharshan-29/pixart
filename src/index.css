@@ -89,7 +89,7 @@ body {
 
 @layer components {
   header {
-    @apply w-screen fixed top-0 left-0 z-50 flex-center bg-white border-b border-neutral-200/70 min-h-[7vh];
+    @apply w-screen fixed top-0 left-0 z-50 flex-center bg-white border-b border-neutral-200/70 h-16;
 
     nav {
       @apply container mx-auto flex-between px-5 2xl:px-0;
@@ -116,32 +116,13 @@ body {
     }
   }
 
+  section[id],
+  footer[id] {
+    scroll-margin-top: 64px;
+  }
+
   #hero {
-    @apply min-h-[93vh] h-fit col-center mt-[7vh] pt-8 pb-20;
-
-    div {
-      @apply relative z-10 col-center lg:translate-y-6;
-
-      h1 {
-        @apply font-semibold lg:text-3xl 2xl:text-5xl text-neutral-900;
-      }
-
-      img {
-        @apply container mx-auto w-2/3 max-w-2xl invert hue-rotate-180;
-      }
-    }
-
-    video {
-      @apply mx-auto max-w-4xl w-full lg:translate-y-2 2xl:translate-y-0 invert hue-rotate-180;
-    }
-
-    button {
-      @apply relative z-10 bg-primary text-white py-2 px-6 mt-6 mb-4 rounded-full font-semibold text-lg cursor-pointer hover:bg-neutral-900 hover:text-white transition-all duration-300 ease-in-out;
-    }
-
-    p {
-      @apply lg:h3-semibold base-semibold;
-    }
+    @apply relative w-full aspect-video lg:aspect-auto lg:h-[calc(100dvh-64px)] mt-16 overflow-hidden bg-white;
   }
 
   #product-viewer {
