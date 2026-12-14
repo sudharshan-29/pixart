@@ -7,8 +7,8 @@ const Navbar = () => {
   return (
     <header>
       <nav>
-        <a href="#hero" onClick={() => setOpen(false)}>
-          <img src="/pixart-logo.png" alt="Pixart" className="h-6 w-auto" />
+        <a href="#hero" onClick={() => setOpen(false)} className="shrink-0">
+          <img src="/pixart-logo.png" alt="Pixart" className="h-5 w-auto sm:h-6" />
         </a>
 
         <ul>
