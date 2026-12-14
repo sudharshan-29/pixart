@@ -1,56 +1,52 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import React from "react";
 import { useMediaQuery } from "react-responsive";
 
 const Highlights = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 1024px)" });
 
   useGSAP(() => {
-    gsap.to([".left-column", ".right-column"], {
-      scrollTrigger: {
-        trigger: "#highlights",
-        start: isMobile ? "bottom bottom" : "top top",
-      },
-      y: 0,
-      opacity: 1,
-      stagger: 0.5,
-      duration: 1,
-      ease: "power1.inOut",
-    });
+    gsap.fromTo(
+      [".left-column", ".right-column"],
+      { opacity: 0, y: -20 },
+      {
+        scrollTrigger: { trigger: "#highlights", start: isMobile ? "bottom bottom" : "top 40%" },
+        y: 0,
+        opacity: 1,
+        stagger: 0.5,
+        duration: 1,
+        ease: "power1.inOut",
+      }
+    );
   }, [isMobile]);
 
   return (
     <section id="highlights">
-      <h2>There's Never Been A Better Time To Upgrade</h2>
-      <h3>Here's What You Get With The New Macbook Pro.</h3>
+      <h2>Why brands choose Pixart.</h2>
+      <h3>Everything between your idea and the skyline.</h3>
 
       <div className="masonry">
         <div className="left-column">
-          <div>
-            <img src="/laptop.png" alt="Laptop" />
-            <p>Fly through demanding tasks with 9.5X faster.</p>
+          <div className="card night">
+            <span className="stat">2M+</span>
+            <p>daily views across our network of sites.</p>
           </div>
-          <div>
-            <img src="/sun.png" alt="Sun" />
-            <p>
-              A stunning <br /> Liquid HDR <br /> Display
-            </p>
+          <div className="card soft">
+            <span className="stat">48 hrs</span>
+            <p>from approved artwork to a live campaign.</p>
           </div>
         </div>
         <div className="right-column">
-          <div className="apple-gradient">
-            <img src="/ai.png" alt="AI" />
+          <div className="card glow">
             <p>
-              Built for Apple <span>intelligence.</span>
+              Lit for <span className="blue-gradient">24/7 visibility.</span> Front-lit and back-lit faces keep working
+              after dark.
             </p>
           </div>
-          <div>
-            <img src="/battery.png" alt="Battery" />
+          <div className="card soft grow">
             <p>
-              Up to <span className="green-gradient">14 more hours</span>{" "}
-              battery life.{" "}
-              <span className="text-dark-100">(Up to 24 hours total.)</span>
+              Proof of posting, <span className="green-gradient">every time.</span> Geo-tagged photos and reports for
+              every site.
             </p>
           </div>
         </div>

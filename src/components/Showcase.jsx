@@ -1,27 +1,19 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import React from "react";
 import { useMediaQuery } from "react-responsive";
+import { useAds } from "../lib/ads";
 
 const Showcase = () => {
   const isTablet = useMediaQuery({ query: "(max-width: 1024px)" });
+  const ads = useAds();
 
   useGSAP(() => {
     if (!isTablet) {
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: "#showcase",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-          pin: true,
-        },
-      });
-
-      timeline
-        .to(".mask img", {
-          transform: "scale(1.1)",
+      gsap
+        .timeline({
+          scrollTrigger: { trigger: "#showcase", start: "top top", end: "bottom top", scrub: true, pin: true },
         })
+        .to(".mask img", { transform: "scale(1.1)" })
         .to(".content", { opacity: 1, y: 0, ease: "power1.in" });
     }
   }, [isTablet]);
@@ -29,52 +21,50 @@ const Showcase = () => {
   return (
     <section id="showcase">
       <div className="media">
-        <video src="/videos/game.mp4" loop muted autoPlay playsInline />
+        <div className="grid aspect-video w-full grid-cols-3 grid-rows-3 bg-neutral-900">
+          {Array.from({ length: 9 }, (_, i) => (
+            <div key={i} className="overflow-hidden">
+              {ads && <img src={ads[i % ads.length].url} alt="" className="h-full w-full object-cover" />}
+            </div>
+          ))}
+        </div>
         <div className="mask">
-          <img src="/mask-logo.svg" alt="Pixart Mask Logo" />
+          <img src="/mask-logo.svg" alt="Pixart" />
         </div>
       </div>
 
       <div className="content">
         <div className="wrapper">
           <div className="lg:max-w-md">
-            <h2>Rocket Chip</h2>
+            <h2>Prime sites. Prime time.</h2>
 
-            <div className="space-y-5 mt-7 pe-10">
+            <div className="mt-7 space-y-5 pe-10">
               <p>
-                Introducing{" "}
-                <span className="text-neutral-900">
-                  M4, the next generation of Apple Silicon
-                </span>
-                . M4 powers
+                Pixart puts your brand{" "}
+                <span className="text-neutral-900">where the city already looks</span>: arterial roads, busy junctions,
+                metro corridors and crowded markets.
               </p>
               <p>
-                It drives apple Intelligence on iPad Pro, so you can write,
-                create, and accomplish more with ease. All in a design that's
-                unbelievably thin, light, and powerful.
+                Every site is chosen for traffic, visibility and dwell time, then lit and maintained so your message
+                works around the clock.
               </p>
-              <p>
-                A brand-new display engine delivers breathtaking precision,
-                color accuracy, and brightness. And a next-gen GPU with
-                hardware-accelerated ray tracing brings console-level graphics
-                to your fingertips.
-              </p>
-              <p className="text-primary">
-                Learn more abut Apple Intelligence.
-              </p>
+              <p>From a single hoarding to a citywide takeover, one team handles it end to end.</p>
+              <a href="#contact" className="block text-primary hover:underline">
+                Talk to our team &rsaquo;
+              </a>
             </div>
           </div>
 
           <div className="max-w-3xs space-y-14">
             <div className="space-y-2">
-              <p>Up to</p>
-              <h3>4x Faster</h3>
-              <p>pro rendering performance than M2</p>
+              <p>Over</p>
+              <h3>2M+ views</h3>
+              <p>every day across our network</p>
             </div>
             <div className="space-y-2">
-              <p>Up to</p>
-              <h3>1.5x Faster</h3>
-              <p>CPU performance than M2</p>
+              <p>Just</p>
+              <h3>48 hours</h3>
+              <p>from approved artwork to live site</p>
             </div>
           </div>
         </div>

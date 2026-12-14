@@ -2,19 +2,25 @@
   <defs>
     <mask id="pixart-cutout">
       <rect width="1920" height="1080" fill="white" />
-      <text
-        x="930"
-        y="545"
-        text-anchor="middle"
-        dominant-baseline="middle"
-        font-family="ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif"
-        font-weight="800"
-        font-size="440"
-        letter-spacing="-12"
-        fill="black"
-      >
-        pixart
-      </text>
+      <g transform="translate(-35 -70)" stroke="black" stroke-width="72" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <!-- p -->
+        <path d="M320 450V880" />
+        <circle cx="445" cy="575" r="125" />
+        <!-- i -->
+        <path d="M640 450V700" />
+        <circle cx="640" cy="345" r="4" />
+        <!-- x -->
+        <path d="M750 450L900 700M900 450L750 700" />
+        <!-- a -->
+        <circle cx="1075" cy="575" r="125" />
+        <path d="M1200 450V700" />
+        <!-- r -->
+        <path d="M1330 450V700" />
+        <path d="M1330 600C1330 500 1380 450 1470 450" />
+        <!-- t -->
+        <path d="M1590 340V620Q1590 700 1670 700" />
+        <path d="M1520 450H1680" />
+      </g>
     </mask>
   </defs>
   <rect width="1920" height="1080" fill="black" mask="url(#pixart-cutout)" />
