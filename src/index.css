@@ -125,7 +125,7 @@ body {
       @apply !w-full !h-[36vh] sm:!h-[42vh] lg:!h-dvh relative z-40;
     }
     .box {
-      @apply lg:max-w-xs lg:absolute max-lg:!static max-lg:!opacity-100 max-lg:!transform-none;
+      @apply lg:max-w-xs lg:absolute max-lg:!static;
 
       img {
         @apply mb-3 size-10;

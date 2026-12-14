@@ -15,6 +15,29 @@ const Showcase = () => {
         })
         .to(".mask img", { transform: "scale(1.1)" })
         .to(".content", { opacity: 1, y: 0, ease: "power1.in" });
+    } else {
+      gsap.fromTo(
+        "#showcase .media",
+        { opacity: 0.7, scale: 0.96 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.8,
+          ease: "power2.out",
+          scrollTrigger: { trigger: "#showcase .media", start: "top 85%", once: true },
+        }
+      );
+      gsap.fromTo(
+        "#showcase .content",
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          ease: "power2.out",
+          scrollTrigger: { trigger: "#showcase .content", start: "top 85%", once: true },
+        }
+      );
     }
   }, [isTablet]);
 

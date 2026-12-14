@@ -6,11 +6,16 @@ const Highlights = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 1024px)" });
 
   useGSAP(() => {
+    if (isMobile) {
+      gsap.set([".left-column", ".right-column"], { opacity: 1, y: 0 });
+      return;
+    }
+
     gsap.fromTo(
       [".left-column", ".right-column"],
       { opacity: 0, y: -20 },
       {
-        scrollTrigger: { trigger: "#highlights", start: isMobile ? "bottom bottom" : "top 40%" },
+        scrollTrigger: { trigger: "#highlights", start: "top 40%" },
         y: 0,
         opacity: 1,
         stagger: 0.5,

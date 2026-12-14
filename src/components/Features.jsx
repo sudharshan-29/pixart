@@ -29,6 +29,11 @@ const ModelScroll = () => {
       features.forEach((_, i) => {
         tl.call(() => setAd(i)).fromTo(`.box${i + 1}`, { opacity: 0, y: 20 }, { opacity: 1, y: 0, delay: i === 0 ? 1 : 0 });
       });
+    } else {
+      const interval = setInterval(() => {
+        setAd((prev) => (prev + 1) % features.length);
+      }, 2800);
+      return () => clearInterval(interval);
     }
   }, [isMobile]);
 
